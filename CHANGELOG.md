@@ -1,3 +1,11 @@
+## 3.33.2 - 2026-12-04
+
+- Bump `cloud_firestore` to 6.10.2 (Firestore security patch for the compromised eMudhra certificates)
+- Bump `yust` to 3.36.1
+- Fix upload stuck for an empty file picker when files are stored as map
+- Render files that only have a path, use a stable image cache key and fall back to the original image
+- Lock `YustButtonTile` while an async `onPressed` is pending
+
 ## 3.33.1 - 2026-09-29
 
 - Add `enableVirusScanning` to `YustFilePicker`, `YustImagePicker` and `YustImageScreen`. New files and images start as `YustFileScan.pending()` so the backend can annotate them
