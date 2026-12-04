@@ -1,3 +1,7 @@
+## 3.33.4 - 2026-12-04
+
+- Restore `optionEquals` on `YustSelect` (its removal in 3.33.3 was a breaking change and is reverted for now)
+
 ## 3.33.3 - 2026-12-04
 
 - Sort files in `YustFileHandler` by date, so `newestFirst` also applies to already loaded files
