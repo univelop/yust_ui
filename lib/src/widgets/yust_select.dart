@@ -27,6 +27,10 @@ class YustSelect<T> extends StatelessWidget {
   final AutovalidateMode? autovalidateMode;
   final bool showHighlightFocus;
 
+  /// A function to compare two values of type [T].
+  /// It is used to find the index of the value in the optionValues list.
+  /// If null, the default equality check is used.
+  final bool Function(T a, T b)? optionEquals;
   final bool Function(T) _isSelectable;
   // The Icon to be displayed in front of the selected value
   final IconData? prefixValueIcon;
@@ -68,6 +72,7 @@ class YustSelect<T> extends StatelessWidget {
     this.allowSearch = true,
     this.autovalidateMode,
     this.showHighlightFocus = false,
+    this.optionEquals,
     this.prefixValueIcon,
     this.prefixValueIconColor,
     this.helperText,
@@ -97,6 +102,7 @@ class YustSelect<T> extends StatelessWidget {
     this.allowSearch = true,
     this.autovalidateMode,
     this.showHighlightFocus = false,
+    this.optionEquals,
     this.prefixValueIcon,
     this.prefixValueIconColor,
     this.filledInputDecorationColor,
@@ -151,7 +157,12 @@ class YustSelect<T> extends StatelessWidget {
   }
 
   String _valueCaption(T value) {
-    final index = optionValues.indexOf(value);
+    int index;
+    if (optionEquals != null) {
+      index = optionValues.indexWhere((o) => optionEquals!(o, value));
+    } else {
+      index = optionValues.indexOf(value);
+    }
 
     if (index == -1) {
       return unknownOptionLabel ?? '';
