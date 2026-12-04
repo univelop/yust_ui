@@ -1,3 +1,7 @@
+## 3.33.3 - 2026-12-04
+
+- Sort files in `YustFileHandler` by date, so `newestFirst` also applies to already loaded files
+
 ## 3.33.2 - 2026-12-04
 
 - Bump `cloud_firestore` to 6.10.2 (Firestore security patch for the compromised eMudhra certificates)
